@@ -65,7 +65,7 @@ class OverallState:
     user_notes: str = field(default=None)
     "Any notes from the user to start the research process."
 
-    search_queries: list[str] = field(default=None)
+    search_queries: list[str] = field(default_factory=list)
     "List of generated search queries to find relevant information"
 
     search_results: list[dict] = field(default=None)

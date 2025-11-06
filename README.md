@@ -44,17 +44,74 @@ The configuration for Company Researcher Agent is defined in the `src/agent/conf
 * `max_search_results`: int = 3 # Max search results per query
 * `max_reflection_steps`: int = 1 # Max reflection steps
 
-## Inputs 
+## Inputs
 
-The user inputs are: 
+The user inputs are:
 
 ```
 * company: str - A company to research
 * extraction_schema: Optional[dict] - A JSON schema for the output
-* user_notes: Optional[str] - Any additional notes about the company from the user
+* user_notes: Optional[dict] - Any additional notes about the company from the user
 ```
 
 If a schema is not provided, the system will use a default schema (`DEFAULT_EXTRACTION_SCHEMA`) defined in `src/agent/state.py`.
+
+### Sample Inputs
+
+**Minimal input** (uses default schema):
+```json
+{
+  "company": "Anthropic"
+}
+```
+
+**Input with custom schema**:
+```json
+{
+  "company": "Stripe",
+  "extraction_schema": {
+    "title": "CompanyInfo",
+    "description": "Basic information about a company",
+    "type": "object",
+    "properties": {
+      "company_name": {
+        "type": "string",
+        "description": "Official name of the company"
+      },
+      "founding_year": {
+        "type": "integer",
+        "description": "Year the company was founded"
+      },
+      "ceo_name": {
+        "type": "string",
+        "description": "Current CEO name"
+      }
+    },
+    "required": ["company_name"]
+  }
+}
+```
+
+**Input with user notes**:
+```json
+{
+  "company": "OpenAI",
+  "extraction_schema": {
+    "title": "CompanyInfo",
+    "description": "Information about an AI company",
+    "type": "object",
+    "properties": {
+      "company_name": {"type": "string", "description": "Company name"},
+      "main_products": {"type": "array", "items": {"type": "string"}, "description": "List of main products"}
+    },
+    "required": ["company_name"]
+  },
+  "user_notes": {
+    "focus": "Focus on recent 2024-2025 developments",
+    "context": "Interested in AI safety initiatives"
+  }
+}
+```
 
 ### Schemas  
 

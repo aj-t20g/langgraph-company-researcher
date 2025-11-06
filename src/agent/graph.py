@@ -27,7 +27,7 @@ rate_limiter = InMemoryRateLimiter(
     max_bucket_size=10,  # Controls the maximum burst size.
 )
 claude_3_5_sonnet = ChatAnthropic(
-    model="claude-3-5-sonnet-latest", temperature=0, rate_limiter=rate_limiter
+    model="claude-sonnet-4-20250514", temperature=0, rate_limiter=rate_limiter
 )
 
 # Search
@@ -103,6 +103,10 @@ async def research_company(
     # Get configuration
     configurable = Configuration.from_runnable_config(config)
     max_search_results = configurable.max_search_results
+
+    # Check if search_queries is None or empty
+    if not state.search_queries:
+        return {"completed_notes": ["No search queries were generated."]}
 
     # Search tasks
     search_tasks = []
